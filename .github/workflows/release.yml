@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version aus dem Manifest lesen
+        id: version
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open("custom_components/kindertag/manifest.json"))["version"])')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v${{ steps.version.outputs.version }}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag existiert bereits"
+            exit 0
+          fi
+          gh release create "$tag" \
+            --title "$tag" \
+            --notes "Kindertag ${{ steps.version.outputs.version }} für Home Assistant."
