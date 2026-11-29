@@ -82,6 +82,7 @@ async def _register_panel(hass: HomeAssistant) -> None:
             sidebar_title="Kindertag",
             sidebar_icon="mdi:human-child",
             js_url="/kindertag_static/panel.js",
+            module_url="/kindertag_static/panel.js",
             require_admin=True,
         )
     except Exception:  # noqa: BLE001 - the app API still works without the sidebar

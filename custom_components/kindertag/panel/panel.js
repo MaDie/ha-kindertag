@@ -1,5 +1,5 @@
 const style = `
-  :host { display: block; padding: 16px; color: var(--primary-text-color); font-family: var(--paper-font-body_-_font-family, sans-serif); }
+  :host { display: block; box-sizing: border-box; min-height: 100%; padding: 16px; color: var(--primary-text-color); font-family: var(--paper-font-body_-_font-family, sans-serif); }
   h1 { margin: 0 0 8px; font-size: 1.6rem; }
   h2 { margin: 24px 0 8px; font-size: 1.1rem; }
   button, select, input { font: inherit; }
@@ -14,16 +14,24 @@ const style = `
 `;
 
 class KindertagPanel extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+  }
+
   set hass(hass) {
     this._hass = hass;
-    if (!this._loaded) {
-      this._loaded = true;
-      this.load();
-    }
+    this._start();
   }
 
   connectedCallback() {
-    if (!this.shadowRoot) this.attachShadow({ mode: "open" });
+    this._start();
+  }
+
+  _start() {
+    if (!this._hass || this._loaded || !this.shadowRoot) return;
+    this._loaded = true;
+    this.load();
   }
 
   async load() {
