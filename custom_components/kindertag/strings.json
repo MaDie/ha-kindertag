@@ -1,0 +1,29 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kindertag",
+        "description": "Stores children, daily tasks, completion times, screen-time grants, and the room devices each child may switch."
+      }
+    },
+    "abort": {
+      "already_configured": "Kindertag is already set up."
+    }
+  },
+  "services": {
+    "complete_task": {
+      "name": "Complete task",
+      "description": "Marks a Kindertag task done or open for today.",
+      "fields": {
+        "task_id": {
+          "name": "Task ID",
+          "description": "ID of the task from the Kindertag panel or the app."
+        },
+        "completed": {
+          "name": "Completed",
+          "description": "Turn off to clear today's check mark."
+        }
+      }
+    }
+  }
+}
