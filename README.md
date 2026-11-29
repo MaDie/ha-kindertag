@@ -18,7 +18,7 @@ Kindertag speichert Kinder, Tagesaufgaben, Erledigungszeiten, Bildschirmzeit-Fre
 7. Home Assistant neu starten.
 8. Unter **Einstellungen → Geräte & Dienste → Integration hinzufügen** nach **Kindertag** suchen und hinzufügen.
 
-In der Seitenleiste erscheint danach **Kindertag**.
+In der Seitenleiste erscheint danach **Kindertag**. Die Seite hat die Bereiche Überblick, Aufgaben, Belohnungen und Geräte. Unter Belohnungen stehen Beginn und Ende jeder Freischaltung.
 
 ## Einrichtung
 
