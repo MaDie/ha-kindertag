@@ -1,0 +1,11 @@
+complete_task:
+  fields:
+    task_id:
+      required: true
+      selector:
+        text:
+    completed:
+      required: false
+      default: true
+      selector:
+        boolean:
